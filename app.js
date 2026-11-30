@@ -1,5 +1,6 @@
 // Ojakh: motion and live tiles. Everything degrades to a static page without JS.
 const R=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=window.T||(s=>s),TR=s=>window.I18N?I18N.tr(s):s;
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const DISHES={
  'dish-khorovats':['Khorovats','9 800','Lamb and pork over apricot wood, blistered tomato and pepper, served on lavash.','From the tonir'],
@@ -68,11 +69,11 @@ if($('temp')){
   const tick=()=>{ $('temp').textContent=404+Math.round(Math.random()*16);
     left=left<=0?360:left-1;$('lav').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('lavbar').style.setProperty('--w',(100-left/3.6)+'%');};
   tick();setInterval(tick,1000);
-  const T=window.ojakhTables,fr=T?T.free():[2,5,9,12];const tot=T?T.total:15;$('freen').textContent=fr.length;$('freeof').textContent=tot;
+  const OT=window.ojakhTables,fr=OT?OT.free():[2,5,9,12];const tot=OT?OT.total:15;$('freen').textContent=fr.length;$('freeof').textContent=tot;
   $('seats').innerHTML=Array.from({length:tot},(_,i)=>`<i class="${fr.includes(i+1)?'on':''}"></i>`).join('');
   // open now? (Yerevan time, 12:00 to 23:00)
   const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Yerevan'}).format(new Date());
-  const open=h>=12&&h<23;$('open').innerHTML=`<span class="dot${open?'':' off'}"></span>${open?'Open now, until 23:00':'Closed now, opens at 12:00'}`;
+  const open=h>=12&&h<23;$('open').innerHTML=`<span class="dot${open?'':' off'}"></span>${open?T('Open now, until 23:00'):T('Closed now, opens at 12:00')}`;
 }
 
 /* ---- 3D ring ---- */
@@ -80,7 +81,7 @@ const box=document.querySelector('.ringbox');
 if(box){
   const ring=box.querySelector('.ring'),keys=(box.dataset.dishes||'').split(',');const n=keys.length,step=360/n;
   ring.style.setProperty('--step',step+'deg');
-  ring.innerHTML=keys.map((k,i)=>`<button class="rcard" style="--i:${i}" data-k="${k}" aria-label="${DISHES[k][0]}"><img src="img/${k}.jpg" alt="" draggable="false"><span>${DISHES[k][0]}<em>${DISHES[k][3]}</em></span></button>`).join('');
+  ring.innerHTML=keys.map((k,i)=>`<button class="rcard" style="--i:${i}" data-k="${k}" aria-label="${T(DISHES[k][0])}"><img src="img/${k}.jpg" alt="" draggable="false"><span>${T(DISHES[k][0])}<em>${T(DISHES[k][3])}</em></span></button>`).join('');
   let ang=0,vel=0,drag=false,lx=0,moved=0,idle=0;
   box.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;box.setPointerCapture(e.pointerId)});
   box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.28;vel=dx*.28});
@@ -93,8 +94,8 @@ if(box){
 
 /* ---- dish sheet ---- */
 const dlg=$('sheet');
-function openDish(k){const d=DISHES[k];if(!dlg||!d)return;dlg.querySelector('img').src=`img/${k}.jpg`;dlg.querySelector('img').alt=d[0];
-  dlg.querySelector('h3').textContent=d[0];dlg.querySelector('p').textContent=d[2];dlg.querySelector('b').textContent=d[1]+' AMD';dlg.showModal()}
+function openDish(k){const d=DISHES[k];if(!dlg||!d)return;dlg.querySelector('img').src=`img/${k}.jpg`;dlg.querySelector('img').alt=T(d[0]);
+  dlg.querySelector('h3').textContent=T(d[0]);dlg.querySelector('p').textContent=T(d[2]);dlg.querySelector('b').textContent=TR(d[1]+' AMD');dlg.showModal()}
 if(dlg){dlg.querySelector('button').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
   document.querySelectorAll('.item img').forEach(i=>{i.onclick=()=>openDish(i.dataset.k);i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDish(i.dataset.k)}}});}
 

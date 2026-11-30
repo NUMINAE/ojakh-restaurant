@@ -1,5 +1,7 @@
 /* Ojakh: liquid glass over a deep pomegranate sky.
    Bento grids with no dead space; every photo sits in a glass frame; one display face carries the personality. */
+@font-face{font-family:"Noto Sans Armenian";src:url(fonts/noto-sans-armenian.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap;unicode-range:U+0308,U+0530-058F,U+2010,U+2024,U+25CC,U+FB13-FB17}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{
   color-scheme:dark;
   --wine:#1c0309; --pom-800:#3d0612; --pom:#9b1430; --rose:#ff5a7e; --ember:#ff8a2a; --gold:#ffc46b; --cream:#fff4ea;
@@ -8,8 +10,8 @@
   --gold-t:linear-gradient(100deg,#ffe3a6,#ffb45c);
   --glass:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,120,150,.06));
   --r-xl:38px; --r-lg:30px; --r-md:22px;
-  --display:"Bricolage Grotesque","Sora",system-ui,sans-serif;
-  --ui:"Inter Tight",system-ui,sans-serif;
+  --display:"Bricolage Grotesque","Inter Tight","Noto Sans Armenian","Sora",system-ui,sans-serif;
+  --ui:"Inter Tight","Noto Sans Armenian",system-ui,sans-serif;
   --arm:"Noto Serif Armenian",serif;
   --ease:cubic-bezier(.2,.8,.2,1);
   --gap:14px;
@@ -298,3 +300,24 @@ dialog .row b{color:var(--gold);font-weight:700}
   .mring{height:440px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .pour{opacity:1;transform:none;filter:none}}
+
+/* languages: Armenian and Russian set wider and run longer than English, so headings step down and loosen */
+html[lang=hy] h1,html[lang=hy] h2,html[lang=ru] h1,html[lang=ru] h2{letter-spacing:-.03em;line-height:1.02;font-weight:800}
+html[lang=hy] h1,html[lang=hy] h2{font-stretch:80%;letter-spacing:-.015em;line-height:1.12;padding-bottom:.12em}
+html[lang=hy] h1{font-size:clamp(2.3rem,4.6vw,4.6rem)}html[lang=ru] h1{font-size:clamp(2.4rem,4.9vw,4.9rem)}
+html[lang=hy] h2{font-size:clamp(1.9rem,3.5vw,3.3rem)}html[lang=ru] h2{font-size:clamp(2rem,3.8vw,3.6rem)}
+html[lang=hy] #book h2,html[lang=ru] #book h2{font-size:clamp(1.6rem,2.3vw,2.1rem)}
+html[lang=hy] .scene h2,html[lang=ru] .scene h2{font-size:clamp(1.5rem,2.6vw,2.5rem)}
+.lang{position:relative;display:inline-flex}
+.langb{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;padding:10px 13px;border-radius:999px;font-weight:700;font-size:.86rem;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);transition:background .3s}
+.langb:hover,.langb[aria-expanded=true]{background:rgba(255,255,255,.22)}
+.langb svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8}
+.langpop{position:absolute;top:calc(100% + 12px);right:0;padding:8px;border-radius:22px;display:flex;flex-direction:column;gap:2px;min-width:190px;background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),rgba(61,6,18,.92);animation:popin .4s var(--ease)}
+.langpop[hidden]{display:none}
+.langpop button{border:0;background:none;text-align:left;padding:11px 14px;border-radius:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;transition:background .25s}
+.langpop button:hover{background:rgba(255,255,255,.14)}
+.langpop small{color:var(--dim);font-weight:600;font-size:.74rem}
+.langpop button.on{background:var(--cream);color:var(--wine)}.langpop button.on small{color:rgba(28,3,9,.6)}
+@media (max-width:700px){.top a.l.home{display:none}.langb{padding:9px 10px;font-size:.8rem;gap:5px}.top nav{gap:2px}.top a.l{padding:9px 10px}
+  html[lang=hy] .langb span{display:none}html[lang=hy] .top a.l,html[lang=hy] .top .l.bookb{font-size:.8rem;padding:9px 8px}html[lang=hy] .top .l.bookb{padding:9px 11px}html[lang=hy] .brand{padding:8px 6px 8px 10px;font-size:1.05rem}
+  html[lang=hy] .bk-foot .btn,html[lang=ru] .bk-foot .btn{padding:14px 20px;white-space:nowrap}}
