@@ -93,18 +93,25 @@ if(box){
 }
 
 /* ---- dish sheet ---- */
+const META={'dish-khorovats':[['gluten'],["Chef's pick"]],'dish-ishkhan':[['fish','dairy'],[]],'dish-zhingyalov':[['gluten'],['Vegetarian']],'dish-lavash':[['gluten','dairy'],['Vegetarian']],
+ 'dish-ghapama':[['nuts'],["Chef's pick",'For two','Vegetarian']],'dish-dolma':[['dairy'],[]],'dish-salad':[['dairy','nuts'],['Vegetarian']],'dish-gata':[['gluten','dairy'],["Chef's pick",'Vegetarian']],'drink-areni':[[],[]]};
+const TG={"Chef's pick":'pick','For two':'two','Spiced':'hot','Vegetarian':'veg'};
 const dlg=$('sheet');
 function openDish(k){const d=DISHES[k];if(!dlg||!d)return;dlg.querySelector('img').src=`img/${k}.jpg`;dlg.querySelector('img').alt=T(d[0]);
-  dlg.querySelector('h3').textContent=T(d[0]);dlg.querySelector('p').textContent=T(d[2]);dlg.querySelector('b').textContent=TR(d[1]+' AMD');dlg.showModal()}
-if(dlg){dlg.querySelector('button').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+  dlg.querySelector('h3').textContent=T(d[0]);dlg.querySelector('p').textContent=T(d[2]);dlg.querySelector('b').textContent=TR(d[1]+' AMD');
+  const m=META[k]||[[],[]];dlg.querySelector('.meta').innerHTML=(m[1].length?`<div class="tags">${m[1].map(t=>`<span class="tg ${TG[t]}">${T(t)}</span>`).join('')}</div>`:'')+(m[0].length?`<span class="al"><b>${T('Contains')}</b>${m[0].map(x=>`<i>${T(x)}</i>`).join('')}</span>`:'');
+  dlg.querySelector('[data-sheet]').dataset.note=T('We would like: {0}.',T(d[0]));dlg.showModal()}
+if(dlg){dlg.querySelector('[data-x]').onclick=()=>dlg.close();dlg.querySelector('[data-sheet]').addEventListener('click',()=>dlg.close(),true);dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
   document.querySelectorAll('.item img').forEach(i=>{i.onclick=()=>openDish(i.dataset.k);i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDish(i.dataset.k)}}});}
 
-/* ---- menu filter ---- */
-const chips=document.querySelectorAll('.fchip');
-chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;let n=0;
-  document.querySelectorAll('.item').forEach(it=>{const show=f==='all'||it.dataset.veg==='1';it.hidden=!show;
+/* ---- menu filter: vegetarian and the three "without" filters combine ---- */
+const chips=[...document.querySelectorAll('.fchip')],on=new Set();
+chips.forEach(c=>c.onclick=()=>{const f=c.dataset.f;if(f==='all')on.clear();else on.has(f)?on.delete(f):on.add(f);
+  chips.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'?!on.size:on.has(x.dataset.f)));let n=0;
+  document.querySelectorAll('.item').forEach(it=>{const al=(it.dataset.al||'').split(' ');const show=[...on].every(k=>k==='veg'?it.dataset.veg==='1':!al.includes(k));it.hidden=!show;
     if(show){it.classList.remove('in');it.style.setProperty('--d',(n++%8));requestAnimationFrame(()=>requestAnimationFrame(()=>it.classList.add('in')))}});
-  document.querySelectorAll('.msec').forEach(s=>s.hidden=!s.querySelector('.item:not([hidden])'));});
+  document.querySelectorAll('.msec').forEach(s=>s.hidden=!s.querySelector('.item:not([hidden])'));
+  const none=document.querySelector('.none');if(none)none.hidden=n>0;});
 
 /* ---- phone dock: appears once the first screen is behind you ---- */
 const dock=document.querySelector('.dock');

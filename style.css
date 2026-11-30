@@ -195,6 +195,14 @@ a.mapbox{cursor:pointer}a.mapbox .chip{transition:background .3s;bottom:auto;top
 .item h3{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
 .item h3 span{font-family:var(--ui);font-weight:700;font-size:.95rem;white-space:nowrap;color:var(--gold);font-variant-numeric:tabular-nums}
 .item p{font-size:.95rem;color:var(--soft);margin-top:5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 11px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.tg.pick{color:var(--wine);background:var(--gold-t);box-shadow:none}.tg.pick::before{content:"★";font-size:.7rem}
+.tg.hot{color:#ffd2c2;background:rgba(255,90,60,.16);box-shadow:inset 0 0 0 1px rgba(255,140,110,.5)}
+.tg.veg{margin-top:0}
+.al{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:9px;font-size:.78rem;color:var(--dim)}.al b{font-weight:600;margin-right:2px}.al i{font-style:normal;border-radius:999px;padding:1px 9px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.alnote,.none{font-size:.86rem;color:var(--dim);margin-top:12px}.none{color:var(--gold)}
+dialog .meta{margin:-6px 0 16px}dialog .meta .tags{margin-top:0}dialog .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}dialog .acts .btn{padding:12px 20px;font-size:.92rem}
 .veg{display:inline-block;margin-top:9px;font-size:.78rem;font-weight:700;color:#d8ffbf;background:rgba(140,255,120,.12);box-shadow:inset 0 0 0 1px rgba(180,255,160,.4);border-radius:999px;padding:3px 11px}
 dialog{border:0;padding:9px;border-radius:var(--r-xl);width:min(92vw,520px);background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),rgba(61,6,18,.85);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
 dialog[open]{animation:popin .55s var(--ease)}
@@ -321,3 +329,6 @@ html[lang=hy] .scene h2,html[lang=ru] .scene h2{font-size:clamp(1.5rem,2.6vw,2.5
 @media (max-width:700px){.top a.l.home{display:none}.langb{padding:9px 10px;font-size:.8rem;gap:5px}.top nav{gap:2px}.top a.l{padding:9px 10px}
   html[lang=hy] .langb span{display:none}html[lang=hy] .top a.l,html[lang=hy] .top .l.bookb{font-size:.8rem;padding:9px 8px}html[lang=hy] .top .l.bookb{padding:9px 11px}html[lang=hy] .brand{padding:8px 6px 8px 10px;font-size:1.05rem}
   html[lang=hy] .bk-foot .btn,html[lang=ru] .bk-foot .btn{padding:14px 20px;white-space:nowrap}}
+dialog .row{flex-wrap:wrap}dialog .row b{white-space:nowrap}
+.dock .btn{white-space:nowrap}
+@media (max-width:700px){html[lang=hy] .dock a,html[lang=ru] .dock a{font-size:.82rem;padding:11px 8px;gap:5px}html[lang=hy] .dock .btn,html[lang=ru] .dock .btn{font-size:.82rem;padding:12px 14px}}
