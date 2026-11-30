@@ -95,7 +95,7 @@ fieldset.bk-f{border:0;padding:0}
 @keyframes bkUp{from{opacity:0;transform:translateY(120px) rotate(4deg)}}
 .fone::before{content:"";position:absolute;inset:-60px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,138,42,.5),rgba(226,58,110,.3) 55%,transparent);filter:blur(40px)}
 .fone::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 30%,rgba(255,255,255,.06) 55%,var(--gold));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.fone-s{position:relative;height:600px;border-radius:46px;overflow:hidden;background:var(--wine) url(img/hero-tonir.jpg) center/cover;box-shadow:0 0 0 1px rgba(0,0,0,.7)}
+.fone-s{position:relative;height:600px;border-radius:46px;overflow:hidden;background:var(--wine) url(img/s/hero-tonir.webp) center/cover;box-shadow:0 0 0 1px rgba(0,0,0,.7)}
 .fone-s::before{content:"";position:absolute;inset:0;background:rgba(20,2,6,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .fone-bar{position:absolute;top:0;left:0;right:0;height:46px;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:.82rem;font-weight:700;color:#fff}
 .fone-bar::before{content:"";position:absolute;top:11px;left:50%;width:84px;height:25px;margin-left:-42px;background:#000;border-radius:20px}

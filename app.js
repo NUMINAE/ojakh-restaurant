@@ -81,7 +81,7 @@ const box=document.querySelector('.ringbox');
 if(box){
   const ring=box.querySelector('.ring'),keys=(box.dataset.dishes||'').split(',');const n=keys.length,step=360/n;
   ring.style.setProperty('--step',step+'deg');
-  ring.innerHTML=keys.map((k,i)=>`<button class="rcard" style="--i:${i}" data-k="${k}" aria-label="${T(DISHES[k][0])}"><img src="img/${k}.jpg" alt="" draggable="false"><span>${T(DISHES[k][0])}<em>${T(DISHES[k][3])}</em></span></button>`).join('');
+  ring.innerHTML=keys.map((k,i)=>`<button class="rcard" style="--i:${i}" data-k="${k}" aria-label="${T(DISHES[k][0])}"><img src="img/s/${k}.webp" alt="" draggable="false" decoding="async"><span>${T(DISHES[k][0])}<em>${T(DISHES[k][3])}</em></span></button>`).join('');
   let ang=0,vel=0,drag=false,lx=0,moved=0,idle=0;
   box.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0;vel=0;box.setPointerCapture(e.pointerId)});
   box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.28;vel=dx*.28});
@@ -97,7 +97,7 @@ const META={'dish-khorovats':[['gluten'],["Chef's pick"]],'dish-ishkhan':[['fish
  'dish-ghapama':[['nuts'],["Chef's pick",'For two','Vegetarian']],'dish-dolma':[['dairy'],[]],'dish-salad':[['dairy','nuts'],['Vegetarian']],'dish-gata':[['gluten','dairy'],["Chef's pick",'Vegetarian']],'drink-areni':[[],[]]};
 const TG={"Chef's pick":'pick','For two':'two','Spiced':'hot','Vegetarian':'veg'};
 const dlg=$('sheet');
-function openDish(k){const d=DISHES[k];if(!dlg||!d)return;dlg.querySelector('img').src=`img/${k}.jpg`;dlg.querySelector('img').alt=T(d[0]);
+function openDish(k){const d=DISHES[k];if(!dlg||!d)return;dlg.querySelector('img').src=`img/${k}.webp`;dlg.querySelector('img').alt=T(d[0]);
   dlg.querySelector('h3').textContent=T(d[0]);dlg.querySelector('p').textContent=T(d[2]);dlg.querySelector('b').textContent=TR(d[1]+' AMD');
   const m=META[k]||[[],[]];dlg.querySelector('.meta').innerHTML=(m[1].length?`<div class="tags">${m[1].map(t=>`<span class="tg ${TG[t]}">${T(t)}</span>`).join('')}</div>`:'')+(m[0].length?`<span class="al"><b>${T('Contains')}</b>${m[0].map(x=>`<i>${T(x)}</i>`).join('')}</span>`:'');
   dlg.querySelector('[data-sheet]').dataset.note=T('We would like: {0}.',T(d[0]));dlg.showModal()}
