@@ -104,3 +104,7 @@ chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x
   document.querySelectorAll('.item').forEach(it=>{const show=f==='all'||it.dataset.veg==='1';it.hidden=!show;
     if(show){it.classList.remove('in');it.style.setProperty('--d',(n++%8));requestAnimationFrame(()=>requestAnimationFrame(()=>it.classList.add('in')))}});
   document.querySelectorAll('.msec').forEach(s=>s.hidden=!s.querySelector('.item:not([hidden])'));});
+
+/* ---- phone dock: appears once the first screen is behind you ---- */
+const dock=document.querySelector('.dock');
+if(dock){const t=()=>dock.classList.toggle('up',scrollY>innerHeight*.5);addEventListener('scroll',t,{passive:true});t()}
