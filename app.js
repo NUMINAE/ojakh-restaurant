@@ -68,7 +68,8 @@ if($('temp')){
   const tick=()=>{ $('temp').textContent=404+Math.round(Math.random()*16);
     left=left<=0?360:left-1;$('lav').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('lavbar').style.setProperty('--w',(100-left/3.6)+'%');};
   tick();setInterval(tick,1000);
-  $('seats').innerHTML=Array.from({length:24},(_,i)=>`<i class="${[1,4,9,12,15,19,22].includes(i)?'on':''}"></i>`).join('');
+  const T=window.ojakhTables,fr=T?T.free():[2,5,9,12];const tot=T?T.total:15;$('freen').textContent=fr.length;$('freeof').textContent=tot;
+  $('seats').innerHTML=Array.from({length:tot},(_,i)=>`<i class="${fr.includes(i+1)?'on':''}"></i>`).join('');
   // open now? (Yerevan time, 12:00 to 23:00)
   const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Yerevan'}).format(new Date());
   const open=h>=12&&h<23;$('open').innerHTML=`<span class="dot${open?'':' off'}"></span>${open?'Open now, until 23:00':'Closed now, opens at 12:00'}`;
