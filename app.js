@@ -15,7 +15,7 @@ const DISHES={
 };
 
 /* ---- page transitions: a different one for each destination ---- */
-const TX={'menu.html':'slats','story.html':'drop','index.html':'melt'};
+const TX={'menu.html':'slats','story.html':'drop','index.html':'melt','groups.html':'drop'};
 const tx=document.createElement('div');tx.className='tx';tx.setAttribute('aria-hidden','true');
 tx.innerHTML=[0,1,2,3,4,5].map(n=>`<i style="--n:${n}"></i>`).join('')+'<div class="drop"></div>';
 document.body.append(tx);

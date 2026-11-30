@@ -332,3 +332,22 @@ html[lang=hy] .scene h2,html[lang=ru] .scene h2{font-size:clamp(1.5rem,2.6vw,2.5
 dialog .row{flex-wrap:wrap}dialog .row b{white-space:nowrap}
 .dock .btn{white-space:nowrap}
 @media (max-width:700px){html[lang=hy] .dock a,html[lang=ru] .dock a{font-size:.82rem;padding:11px 8px;gap:5px}html[lang=hy] .dock .btn,html[lang=ru] .dock .btn{font-size:.82rem;padding:12px 14px}}
+
+/* groups and events */
+a.ul{text-decoration:underline;text-underline-offset:4px}
+.spaces{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.sp{flex-direction:column;min-height:440px;transition:transform .5s var(--ease)}.sp:hover{transform:translateY(-6px)}
+.sp .ph-in{flex:1 1 220px;height:auto}.sp-t{padding:18px 14px 12px}.sp-t h3{font-size:1.6rem;margin:4px 0 6px}.sp-t p{color:var(--soft);font-size:.98rem}
+.sets{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.set-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.set-h h3{font-size:1.7rem}.set-h b{font-family:var(--display);font-size:1.5rem;color:var(--gold);white-space:nowrap}
+.set ul{list-style:none;padding:0;margin:16px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.set li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-weight:600}
+.set .tg{margin-top:16px}
+.enq{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--gap);padding:80px 0 30px;scroll-margin-top:90px}.enq>*{min-width:0}
+.enq form{display:flex;flex-direction:column}.enq-ph{min-height:420px}
+.stepper{display:flex;gap:6px}.stepper .bk-o{width:46px;flex:none;font-size:1.2rem;padding:0}.stepper input{text-align:center;font-weight:700}
+.bk-f input[type=date]{color-scheme:dark;min-height:46px}
+.g-done{display:flex;flex-direction:column;gap:6px}.g-done h2{margin:6px 0 10px}.g-done dl{margin:18px 0}.g-done dt{color:var(--dim)}
+@media (max-width:1080px){.spaces{grid-template-columns:1fr}.sp{min-height:0}.sp .ph-in{flex:none;aspect-ratio:16/9}.sets,.enq{grid-template-columns:1fr}.enq-ph{min-height:260px;order:-1}}
+@media (max-width:700px){.top a.l.grp{display:none}.set ul{grid-template-columns:1fr}.enq{padding-top:50px}}
+@media (min-width:701px) and (max-width:1000px){.top a.l{padding:10px 12px}}
