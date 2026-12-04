@@ -1,10 +1,10 @@
 # Ojakh
 
-A concept website for a made-up modern Armenian restaurant in Yerevan, built around a tonir oven. Designed and built by [Numinae](https://t.me/numinaestudio) as a portfolio piece.
+A concept website for a made-up modern Armenian restaurant in Yerevan, built around a tonir oven. Designed and built by [Numinae](https://numinae.github.io/) as a portfolio piece.
 
 **Live site:** https://numinae.github.io/ojakh-restaurant/
 
-![Ojakh site preview](preview.png)
+![Ojakh site preview](preview.jpg)
 
 ## What's in it
 
@@ -22,6 +22,10 @@ A concept website for a made-up modern Armenian restaurant in Yerevan, built aro
 Five pages (Home, Menu, Story, Groups, 404), plain HTML, CSS and JavaScript, no frameworks or build step. Fonts are self-hosted. Photos are served as WebP in two sizes and load as you scroll. All photos were generated on a local GPU with Flux 2.
 
 The booking and the enquiry form are demos: nothing is sent or stored on a server.
+
+---
+
+Made by [Numinae Studio](https://numinae.github.io/). To start a project, message [@NuminaeStudio](https://t.me/NuminaeStudio) on Telegram.
 
 ## Licence
 
