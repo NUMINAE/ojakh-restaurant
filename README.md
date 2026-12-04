@@ -22,3 +22,7 @@ A concept website for a made-up modern Armenian restaurant in Yerevan, built aro
 Five pages (Home, Menu, Story, Groups, 404), plain HTML, CSS and JavaScript, no frameworks or build step. Fonts are self-hosted. Photos are served as WebP in two sizes and load as you scroll. All photos were generated on a local GPU with Flux 2.
 
 The booking and the enquiry form are demos: nothing is sent or stored on a server.
+
+## Licence
+
+Code is MIT. Names, images, films and sound are all rights reserved. See [LICENSE.md](LICENSE.md).
